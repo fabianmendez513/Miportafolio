@@ -1,0 +1,258 @@
+.content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.section h2 {
+    font-size: 28px;
+    color: orange;
+    margin-bottom: 20px;
+}
+
+/* MENÚ MÁS A LA IZQUIERDA - SOLUCIÓN 1 */
+.nav-links {
+    display: flex;
+    list-style: none;
+    justify-content: flex-start; /* Alinea el menú a la izquierda */
+    padding-left: 0; /* Elimina padding izquierdo */
+    margin-left: 0; /* Elimina margen izquierdo */
+}
+
+/* SKILLS */
+.skill {
+    margin-bottom: 30px;
+}
+
+.skill label {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.bar {
+    background-color: #ccc;
+    height: 6px;
+    width: 100%;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background-color: #FF4500;
+    border-radius: 5px;
+}
+
+.percent {
+    display: block;
+    text-align: right;
+    color: orange;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+/* CONTACT */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    pointer-events: none;
+    background-color: #f0f0f0;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.submit-btn {
+    background-color: orange;
+    border: none;
+    color: #000;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ABOUT */
+.about-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.name-inline {
+    font-size: 24px;
+    color: orange;
+}
+
+.profile-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+
+.btn-group {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+}
+
+.external-btn {
+    display: block;
+    margin-top: 10px;
+    border: 1px solid orange;
+    color: orange;
+    text-align: center;
+    padding: 6px 10px;
+    text-decoration: none;
+    font-size: 14px;
+    width: 100px;
+}
+
+.external-btn:hover {
+    background-color: orange;
+    color: #001F25;
+}
+
+/* DESIGNS */
+.section-title {
+    text-align: left;         /* Ahora alineado a la izquierda */
+    color: orange;
+    font-size: 26px;
+    margin-bottom: 10px;
+    letter-spacing: 3px;
+    position: relative;
+    margin-left: 20px;        /* Pequeño margen desde el borde */
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;              /* Línea más corta */
+    height: 2px;
+    background-color: orange;
+    margin: 10px 0 30px 0;    /* Márgenes arriba y abajo */
+}
+
+.design-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px; /* SOLUCIÓN 3: Separación entre divs */
+    justify-content: center;
+    padding: 0 50px;
+}
+
+.design-box {
+    width: 180px;
+    height: 130px;
+    border: 1.5px solid orange;
+    overflow: hidden;
+    display: block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* SOLUCIÓN 2: Ajustar imágenes dentro de los divs */
+.design-box img {
+    width: 85%;
+    height: 100%;
+    object-fit: cover; /* Asegura que la imagen se ajuste correctamente */
+    display: block;
+    padding: 12px;
+}
+
+.design-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px orange;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 768px) {
+    .design-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0 20px;
+        gap: 20px; /* Separación ajustada para móviles */
+    }
+
+    .design-box {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4/3; /* Mantiene proporción en móviles */
+    }
+
+    .contact-form .row {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid orange;
+        text-align: center;
+    }
+
+    .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .content {
+        padding: 10px;
+    }
+
+    .profile-img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .stack-icons img {
+        width: 40px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .design-grid {
+        grid-template-columns: 1fr;
+        gap: 15px; /* Separación ajustada para móviles pequeños */
+    }
+
+    .submit-btn {
+        width: 100%;
+    }
+
+    .hire-btn {
+        display: block;
+        margin: 10px auto;
+    }
+    
+    .nav-links {
+        justify-content: flex-start; /* Menú a la izquierda también en móviles */
+        padding-left: 10px;
+    }
+}
