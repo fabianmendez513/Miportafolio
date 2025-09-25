@@ -27,6 +27,11 @@
     margin-left: 0; /* Elimina margen izquierdo */
 }
 
+p{
+ font-size: 130%;
+}
+
+
 /* SKILLS */
 .skill {
     margin-bottom: 30px;
